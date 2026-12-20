@@ -1,0 +1,33 @@
+account:
+  require_demo: true          # DEMO ছাড়া অন্য account হলে বট চলবে না
+
+symbols:
+  candidates: [XAUUSD, XAGUSD, USOIL, UKOIL]
+  suffix: ""                  # Exness-এ suffix থাকলে এখানে দাও (যেমন "m" বা "z")
+
+strategy:
+  trend_fast: 20              # M5 EMA fast
+  trend_slow: 50              # M5 EMA slow
+  breakout_lookback: 10       # M1 breakout-এর জন্য আগের কতগুলো বার দেখবে
+  rsi_long: [55, 75]
+  rsi_short: [25, 45]
+
+scanner:
+  interval_sec: 60            # কত সেকেন্ড পর পর পেয়ার র‍্যাংক করবে
+  top_n: 1                    # সেরা কয়টা পেয়ারে ট্রেড করবে
+  max_spread_atr_ratio: 0.25  # spread যদি M1 ATR-এর ২৫%-এর বেশি হয়, পেয়ার বাদ
+
+risk:
+  risk_per_trade_pct: 0.5     # প্রতি ট্রেডে ব্যালেন্সের ০.৫% ঝুঁকি
+  sl_atr_mult: 1.5            # SL = M1 ATR x 1.5
+  reward_risk: 1.2            # TP = SL x 1.2
+  max_daily_loss_pct: 3.0     # দিনে ৩% লস হলে নতুন ট্রেড বন্ধ
+  max_open_positions: 2
+  max_lot: 0.5
+  cooldown_sec: 120           # একই পেয়ারে ট্রেডের পর অপেক্ষা
+  max_hold_minutes: 20        # এর বেশি সময় খোলা থাকলে বন্ধ
+  deviation_points: 30
+
+trading_hours_server: [7, 21] # broker server ঘণ্টা (শুরু, শেষ)
+loop_sleep_sec: 2
+magic: 52005001
